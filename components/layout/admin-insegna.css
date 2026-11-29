@@ -110,7 +110,7 @@
   .adm-skin table thead tr { background: #cd9a4f; }
   .adm-skin table th {
     color: #0a0807;
-    font-size: 0.62rem;
+    font-size: 0.65rem; /* 10,4px: mai sotto i 10px */
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;

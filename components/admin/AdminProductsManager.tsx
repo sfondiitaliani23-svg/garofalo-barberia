@@ -600,7 +600,7 @@ export function AdminProductsManager({ products }: AdminProductsManagerProps) {
                     ) : (
                       <div className="flex flex-col items-center justify-center text-white/50 group-hover:text-gold transition-colors text-center p-1">
                         <Upload size={18} className="text-gold mb-0.5" />
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-gold">Carica</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-gold">Carica</span>
                       </div>
                     )}
                   </div>

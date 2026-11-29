@@ -308,7 +308,7 @@ export function AnalyticsExplorer({ rows, hideMoney = false }: { rows: Analytics
                   style={level(c.n) >= 0 ? { background: HEAT[level(c.n)], color: level(c.n) === 2 ? '#000' : undefined } : undefined}
                 >
                   {c.num}
-                  {c.n > 0 && <span className="text-[9px] leading-none opacity-80">{c.n}</span>}
+                  {c.n > 0 && <span className="text-[10px] leading-none opacity-80">{c.n}</span>}
                 </span>
               ) : (
                 <span key={`e${i}`} aria-hidden />

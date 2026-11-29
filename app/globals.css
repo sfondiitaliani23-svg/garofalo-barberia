@@ -773,7 +773,7 @@ html.is-app .ct-sede { display: none !important; }
 }
 .adm-badge-text { display: grid; line-height: 1.05; }
 .adm-badge-text small {
-  font-size: 0.55rem;
+  font-size: 0.65rem; /* 10,4px: mai sotto i 10px */
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
