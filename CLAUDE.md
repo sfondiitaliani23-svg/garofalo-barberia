@@ -22,7 +22,7 @@ Repo: sfondiitaliani23-svg/garofalo-barberia. Amministratori: Luigi Garofalo (ti
 
 ## Prima di un push
 - `npx tsc --noEmit`, poi `git checkout tsconfig.tsbuildinfo`.
-- `npm test` (170 test al 29/11/2026, Node 22, alias `@/…` da `tests/register-alias.mjs`). I moduli in `lib/` usano solo TypeScript "cancellabile" (niente enum, niente parametri con modificatori).
+- `npm test` (174 test al 29/11/2026, Node 22, alias `@/…` da `tests/register-alias.mjs`). I moduli in `lib/` usano solo TypeScript "cancellabile" (niente enum, niente parametri con modificatori).
 - `tests/booking-e2e.test.mjs`: prenotazione vera su Postgres in memoria (PGlite) con le migrazioni di `supabase/migrations`; finto Supabase in `tests/helpers/fake-supabase.mjs`, finti moduli in `tests/mocks/`. Una migrazione che tocca le prenotazioni va nella lista `MIGRATIONS` lì. Nei test serve `NEXT_PUBLIC_SUPABASE_URL`, altrimenti il sito usa gli orari di ripiego.
 - `tests/links.test.mjs` boccia `revalidatePath` e link verso pagine che non esistono.
 - `next build` funziona anche in locale (font nel progetto, vedi sotto); avvisi di Supabase irraggiungibile durante la build sono normali e non la fermano. Il controllo finale resta il deploy. Niente eslint.
@@ -32,6 +32,8 @@ Repo: sfondiitaliani23-svg/garofalo-barberia. Amministratori: Luigi Garofalo (ti
 ## Deploy
 - Un push nuovo annulla la corsa precedente. Prima di dire "è online", verificare per SHA (`gh run list`) che "Deploy su Vercel" sia `completed success`. Il flusso "Controllo backend" è separato.
 - Se un passo Vercel fallisce senza motivo: `gh run rerun --failed`.
+- Il repository è **pubblico**, quindi anche i registri delle GitHub Actions. Le rotte cron rispondono solo con conteggi (mai nomi, telefoni, email) e i workflow chiamano il sito con `curl -fsS -o /dev/null -w "Esito HTTP %{http_code}\n"`. Il 29/11/2026 il promemoria stampava nome e telefono dei clienti: 181 registri cancellati (API `DELETE .../actions/runs/<id>/logs`); `gh run view --log` tiene una copia in `%LOCALAPPDATA%\GitHub CLI\run-log-*.zip`, da cancellare dopo.
+- Promemoria (29/11/2026): l'invio si prenota prima di mandarlo (`claimReminder`/`releaseReminder` in `lib/utils/reminder-claim.ts`, test `reminder-claim.test.mjs`), così un giro doppio non manda due messaggi.
 - Il sito vero non è raggiungibile dal sandbox: Eliseo verifica con Ctrl+F5 e screenshot.
 - `sleep` è bloccato: per aspettare `timeout 25 tail -f /dev/null`.
 
