@@ -11,3 +11,21 @@ Causa:
 Regola:
 Conferme: 1
 -->
+
+## 2026-11-29 — deploy fallito per colpa di Google Fonts
+Errore: «Deploy su Vercel» fallito su un commit che cambiava solo un test (`next/font` … `reading '1'`).
+Causa: la build scaricava Montserrat e Rye da Google Fonts, e Google ha risposto male.
+Regola: i font stanno in `app/fonts/` con `next/font/local`. Se un deploy fallisce e il codice è uguale a uno andato bene, leggere il registro (`vercel inspect <url> --logs --scope eliseeshop`) prima di cambiare codice.
+Conferme: 1
+
+## 2026-11-29 — test che passava senza controllare niente su Windows
+Errore: il test i18n falliva su Windows; il controllo hreflang invece passava ma non esaminava nessuna pagina.
+Causa: `f.endsWith('/page.tsx')` su percorsi creati con `path.join`, che su Windows usa `\`.
+Regola: nei test, per il nome di un file usare `path.basename(f)`; per confrontare percorsi, prima `.replace(/\\/g, '/')`.
+Conferme: 1
+
+## 2026-11-29 — controllare i deploy senza esaurire GitHub
+Errore: dopo molti controlli l'API di GitHub non rispondeva più (0 richieste rimaste).
+Causa: senza accesso GitHub concede 60 richieste l'ora; i controlli ripetuti le hanno finite.
+Regola: usare `gh run list` (installato e collegato il 29/11/2026). Su Vercel la CLI vuole `--scope eliseeshop`.
+Conferme: 1
