@@ -150,7 +150,7 @@ export function AdminInbox({ items: initial, qrs, scans, comeback, push, ai }: {
                   )}
                 </div>
                 {a.data.message && <p className="mt-2 whitespace-pre-wrap text-sm text-white/75">{String(a.data.message)}</p>}
-                <p className="mt-2 text-[11px] text-white/35">Consenso privacy dato. Elimina la candidatura a fine selezione.</p>
+                <p className="mt-2 text-xs text-white/60">Consenso privacy dato. Elimina la candidatura a fine selezione.</p>
               </Card>
             ))
           )}

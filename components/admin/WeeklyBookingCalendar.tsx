@@ -225,7 +225,7 @@ export function WeeklyBookingCalendar({
 
               return (
                 <tr key={time} className="border-b border-white/5">
-                  <td className="sticky left-0 z-10 border-r border-white/10 bg-[#0a0a0a] px-2 py-1 text-center text-xs text-white/40">
+                  <td className="sticky left-0 z-10 border-r border-white/10 bg-[#0a0a0a] px-2 py-1 text-center text-xs text-white/60">
                     {time}
                   </td>
                   {row.slice(1).map((cell, ci) => {
@@ -273,7 +273,7 @@ export function WeeklyBookingCalendar({
 
                             const headerColor = isCancelled ? 'text-red-400' : 'text-gold';
                             const status = isCompleted
-                              ? { label: 'Completato', dot: 'bg-sky-400', text: 'text-sky-300' }
+                              ? { label: 'Completato', dot: 'bg-[#f3e6c8]', text: 'text-[#f3e6c8]' }
                               : isCancelled
                               ? { label: 'Annullato', dot: 'bg-red-400', text: 'text-red-300' }
                               : isNoShow
@@ -296,11 +296,11 @@ export function WeeklyBookingCalendar({
                                   <span className="flex items-center gap-1">
                                     {startStr}
                                     {durationMins > 30 && (
-                                      <span className="text-[9px] opacity-75 font-normal">({durationMins}m)</span>
+                                      <span className="text-[10px] opacity-85 font-normal">({durationMins}m)</span>
                                     )}
                                   </span>
                                   {barberId === 'all' && (
-                                    <span className={`px-1.5 py-0.5 rounded text-[8px] uppercase tracking-wide truncate max-w-[80px] ${
+                                    <span className={`px-1.5 py-0.5 rounded text-[10px] uppercase tracking-wide truncate max-w-[80px] ${
                                       isCompleted
                                         ? 'bg-emerald-500/20 text-emerald-300'
                                         : isCancelled
@@ -314,22 +314,22 @@ export function WeeklyBookingCalendar({
                                 <span className="truncate text-xs font-semibold text-white mt-1 flex items-center justify-between gap-1">
                                   <span className={cn('truncate', isCancelled && 'line-through')}>{apt.customer_name}</span>
                                   {apt.reminder_whatsapp_sent_at ? (
-                                    <span className="shrink-0 rounded border border-emerald-500/40 bg-emerald-500/15 px-1 py-0.5 text-[9px] font-bold text-emerald-300" title="Cliente avvisato su WhatsApp">
+                                    <span className="shrink-0 rounded border border-emerald-500/40 bg-emerald-500/15 px-1 py-0.5 text-[10px] font-bold text-emerald-300" title="Cliente avvisato su WhatsApp">
                                       Avvisato
                                     </span>
                                   ) : apt.customer_phone && !isCancelled && !isCompleted ? (
-                                    <span className="shrink-0 rounded border border-amber-500/30 bg-amber-500/15 px-1 py-0.5 text-[9px] font-bold text-amber-300" title="Da avvisare su WhatsApp">
+                                    <span className="shrink-0 rounded border border-amber-500/30 bg-amber-500/15 px-1 py-0.5 text-[10px] font-bold text-amber-300" title="Da avvisare su WhatsApp">
                                       Da avvisare
                                     </span>
                                   ) : null}
                                 </span>
-                                <span className="truncate text-[10px] text-white/50">{service?.name}</span>
+                                <span className="truncate text-[10px] text-white/65">{service?.name}</span>
                                 <span className={cn('mt-1 inline-flex items-center gap-1.5 text-[10px] font-semibold', status.text)}>
                                   <span className={cn('h-1.5 w-1.5 rounded-full', status.dot)} aria-hidden />
                                   {status.label}
                                 </span>
                                 {apt.customer_phone && (
-                                  <span className="truncate text-[10px] text-white/40">{apt.customer_phone}</span>
+                                  <span className="truncate text-[10px] text-white/60">{apt.customer_phone}</span>
                                 )}
                               </button>
                             );
@@ -374,7 +374,7 @@ export function WeeklyBookingCalendar({
               const statusColors: Record<string, string> = {
                 completed: 'text-green-400',
                 cancelled: 'text-red-400',
-                no_show: 'text-white/40',
+                no_show: 'text-white/55',
               };
               return (
                 <div
@@ -395,7 +395,7 @@ export function WeeklyBookingCalendar({
               );
             })}
           {initialAppointments.filter((apt) => (barberId === 'all' || apt.barber_id === barberId) && apt.status !== 'confirmed').length === 0 && (
-            <p className="text-sm text-white/40">Nessuna prenotazione completata o disdetta in questa settimana.</p>
+            <p className="text-sm text-white/60">Nessuna prenotazione completata o disdetta in questa settimana.</p>
           )}
         </div>
       </div>

@@ -536,12 +536,12 @@ export function AdminAppointmentForm({
             <p className="mt-2 text-xs font-semibold text-white/80">
               {isListening ? 'Sto ascoltando... Parla ora' : 'Usa il riconoscimento vocale'}
             </p>
-            <p className="mt-1 text-[11px] text-white/40 max-w-[290px] mx-auto leading-relaxed">
+            <p className="mt-1 text-[11px] text-white/60 max-w-[290px] mx-auto leading-relaxed">
               Clicca e dì ad esempio: <span className="italic text-gold/80">"Mario Rossi 320 123 4567 sabato alle dieci e mezza con Vittorio, taglio e shampoo"</span>
             </p>
             {speechText && (
               <div className="mt-3 rounded border border-gold/20 bg-gold/10 p-2 text-left">
-                <span className="text-[10px] uppercase font-bold text-gold/70 block">Testo Rilevato:</span>
+                <span className="text-[11px] uppercase font-bold text-gold/70 block">Testo Rilevato:</span>
                 <p className="text-xs text-white/90 italic">"{speechText}"</p>
               </div>
             )}
@@ -568,7 +568,7 @@ export function AdminAppointmentForm({
             />
           </div>
           <div>
-            <Label>Servizi * <span className="text-xs text-white/40">(seleziona uno o più)</span></Label>
+            <Label>Servizi * <span className="text-xs text-white/60">(seleziona uno o più)</span></Label>
             <div className="admin-modal-scroll mt-2 grid max-h-44 gap-2 overflow-y-auto sm:grid-cols-2">
               {services.map((s) => {
                 const isSelected = selectedServiceIds.includes(s.id);
@@ -726,7 +726,7 @@ export function AdminAppointmentForm({
               className="mt-1"
               required
             />
-            <p className="mt-1 text-xs text-white/40">
+            <p className="mt-1 text-xs text-white/60">
               Durata standard per {selectedServiceIds.length > 1 ? 'i servizi selezionati' : selectedService?.name}: {totalServicesDuration} min. Modificala per liberare lo slot.
             </p>
           </div>
@@ -771,7 +771,7 @@ export function AdminAppointmentForm({
                     <option value={8}>8 settimane (8 appuntamenti)</option>
                     <option value={12}>12 settimane (12 appuntamenti)</option>
                   </select>
-                  <p className="text-[11px] text-white/40 leading-relaxed">
+                  <p className="text-[11px] text-white/60 leading-relaxed">
                     Gli appuntamenti verranno creati lo stesso giorno della settimana alla stessa ora. Se un orario è occupato in una settimana specifica, quella settimana verrà saltata.
                   </p>
                 </div>
@@ -833,11 +833,11 @@ export function AdminAppointmentForm({
                 {/* Info Cliente e Telefono */}
                 <div className="flex items-center justify-between rounded-lg border border-white/10 bg-black/50 p-2.5 text-xs">
                   <div>
-                    <span className="block text-[10px] font-medium uppercase text-white/50">Cliente</span>
+                    <span className="block text-[11px] font-medium uppercase text-white/60">Cliente</span>
                     <span className="font-bold text-white">{customerName || appointment.customer_name || 'Nome non specificato'}</span>
                   </div>
                   <div className="text-right">
-                    <span className="block text-[10px] font-medium uppercase text-white/50">Telefono WhatsApp</span>
+                    <span className="block text-[11px] font-medium uppercase text-white/60">Telefono WhatsApp</span>
                     <span className="font-mono font-semibold text-gold">{customerPhone || appointment.customer_phone || 'Nessun numero'}</span>
                   </div>
                 </div>
@@ -847,7 +847,7 @@ export function AdminAppointmentForm({
                 </p>
                 <div className="flex gap-3 items-end">
                   <div className="flex-1">
-                    <Label htmlFor="notification-free-time" className="text-[10px] uppercase text-white/50">Orario Libero</Label>
+                    <Label htmlFor="notification-free-time" className="text-[11px] uppercase text-white/60">Orario Libero</Label>
                     <Input
                       id="notification-free-time"
                       type="time"
@@ -866,7 +866,7 @@ export function AdminAppointmentForm({
                 </div>
               </div>
 
-              <p className="text-center text-xs text-white/40">
+              <p className="text-center text-xs text-white/60">
                 Attuale: {getShopDateString(new Date(appointment.starts_at))} alle {getShopTimeString(new Date(appointment.starts_at))}
               </p>
             </>

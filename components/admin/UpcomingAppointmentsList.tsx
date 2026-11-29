@@ -61,7 +61,7 @@ function detectGenre(serviceName?: string): string {
 
 const STATUS_STYLE: Record<string, { label: string; cls: string; dot: string }> = {
   confirmed: { label: 'Confermato', cls: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300', dot: 'bg-emerald-400' },
-  completed: { label: 'Completato', cls: 'border-sky-500/30 bg-sky-500/10 text-sky-300', dot: 'bg-sky-400' },
+  completed: { label: 'Completato', cls: 'border-[#f3e6c8]/25 bg-[#f3e6c8]/10 text-[#f3e6c8]', dot: 'bg-[#f3e6c8]' },
   cancelled: { label: 'Annullato', cls: 'border-red-500/30 bg-red-500/10 text-red-300', dot: 'bg-red-400' },
   no_show: { label: 'Non presentato', cls: 'border-amber-500/30 bg-amber-500/10 text-amber-300', dot: 'bg-amber-400' },
 };
@@ -429,7 +429,7 @@ export function UpcomingAppointmentsList({
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition border ${
                   reminderFilter === 'no_phone'
                     ? 'border-white/40 bg-white/20 text-white'
-                    : 'border-white/10 bg-white/5 text-white/40 hover:text-white/70'
+                    : 'border-white/10 bg-white/5 text-white/60 hover:text-white/70'
                 }`}
               >
                 <AlertCircle size={12} />
@@ -490,7 +490,7 @@ export function UpcomingAppointmentsList({
           <div className="relative flex-1">
             <Search
               size={15}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/55"
               aria-hidden
             />
             <Input
@@ -532,7 +532,7 @@ export function UpcomingAppointmentsList({
                       }`}
                     >
                       <span>{label}</span>
-                      {sortType === value && <span className="text-[10px]">✓</span>}
+                      {sortType === value && <span className="text-xs">✓</span>}
                     </button>
                   ))}
                 </div>
@@ -567,9 +567,9 @@ export function UpcomingAppointmentsList({
                     >
                       <span className="flex w-full items-center justify-between text-xs font-semibold">
                         {label}
-                        {sortDir === value && <span className="text-[10px]">✓</span>}
+                        {sortDir === value && <span className="text-xs">✓</span>}
                       </span>
-                      <span className="text-[10px] text-white/40">{sub}</span>
+                      <span className="text-[11px] text-white/60">{sub}</span>
                     </button>
                   ))}
                 </div>
@@ -646,7 +646,7 @@ export function UpcomingAppointmentsList({
                     <td className="px-4 py-3 text-white/75">
                       {appointment.service?.name ?? '-'}
                       {appointment.service && (
-                        <span className="block text-[11px] text-white/40">{formatDuration(appointment.service.duration_minutes)}</span>
+                        <span className="block text-[11px] text-white/60">{formatDuration(appointment.service.duration_minutes)}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-white/75">{appointment.barber?.name ?? '-'}</td>
@@ -667,7 +667,7 @@ export function UpcomingAppointmentsList({
                           <CheckCheck size={12} /> Avvisato
                         </span>
                       ) : !hasPhone ? (
-                        <span className="inline-flex items-center gap-1 text-white/40">
+                        <span className="inline-flex items-center gap-1 text-white/60">
                           <AlertCircle size={12} /> Tel. mancante
                         </span>
                       ) : appointment.status === 'confirmed' ? (

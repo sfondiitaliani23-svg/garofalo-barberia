@@ -15,7 +15,7 @@ interface AdminInstantBookingModalProps {
 }
 
 const field =
-  'mt-1 block h-10 w-full border border-gold/30 bg-black/50 px-3 text-sm text-white placeholder:text-white/30 outline-none transition focus:border-gold [color-scheme:dark]';
+  'mt-1 block h-10 w-full border border-gold/30 bg-black/50 px-3 text-sm text-white placeholder:text-white/45 outline-none transition focus:border-gold [color-scheme:dark]';
 const label = 'block text-[11px] font-semibold uppercase tracking-[0.15em] text-white/55';
 
 function todayLocal() {
@@ -299,7 +299,7 @@ export function AdminInstantBookingModal({ isOpen, onClose }: AdminInstantBookin
     ? [
         { key: 'cliente', title: 'Cliente', line1: heard.customerName || customerName, line2: heard.customerPhone || customerPhone, ok: !!heard.customerName, to: 1 as const, tone: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/5' },
         { key: 'quando', title: 'Quando', line1: prettyDate, line2: time ? `alle ${time}` : '', ok: !!heard.dateStr || !!heard.timeStr, to: 1 as const, tone: 'text-gold border-gold/45 bg-gold/5' },
-        { key: 'barbiere', title: 'Barbiere', line1: barberName, line2: '', ok: !!heard.barberId, to: 1 as const, tone: 'text-sky-300 border-sky-400/40 bg-sky-400/5' },
+        { key: 'barbiere', title: 'Barbiere', line1: barberName, line2: '', ok: !!heard.barberId, to: 1 as const, tone: 'text-[#f3e6c8] border-[#f3e6c8]/35 bg-[#f3e6c8]/5' },
         { key: 'servizio', title: 'Servizio', line1: chosenServices.map((s) => s.name).join(', '), line2: total ? euro(total) : '', ok: heard.serviceIds.length > 0, to: 2 as const, tone: 'text-pink-300 border-pink-400/40 bg-pink-400/5' },
       ]
     : [];
@@ -366,7 +366,7 @@ export function AdminInstantBookingModal({ isOpen, onClose }: AdminInstantBookin
                 value={speechText}
                 onChange={(e) => setSpeechText(e.target.value)}
                 placeholder="La frase compare qui mentre parli."
-                className={`mt-1 block w-full resize-none border ${gold} px-3 py-2 text-base text-white placeholder:text-white/30 outline-none focus:border-gold`}
+                className={`mt-1 block w-full resize-none border ${gold} px-3 py-2 text-base text-white placeholder:text-white/45 outline-none focus:border-gold`}
               />
               <div className="mt-2 flex justify-end">
                 <button
@@ -388,9 +388,9 @@ export function AdminInstantBookingModal({ isOpen, onClose }: AdminInstantBookin
                         key={c.key}
                         type="button"
                         onClick={() => goManual(c.to)}
-                        className={`border px-3 py-2.5 text-left transition hover:brightness-125 ${c.ok ? c.tone : 'border-white/15 text-white/40'}`}
+                        className={`border px-3 py-2.5 text-left transition hover:brightness-125 ${c.ok ? c.tone : 'border-white/15 text-white/55'}`}
                       >
-                        <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+                        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em]">
                           {c.ok ? <Check size={11} /> : <CircleDashed size={11} />} {c.title}
                         </span>
                         <span className="mt-0.5 block text-sm font-semibold text-white">{c.ok ? c.line1 || '—' : 'Non capito: tocca per scrivere'}</span>
@@ -443,12 +443,12 @@ export function AdminInstantBookingModal({ isOpen, onClose }: AdminInstantBookin
                     >
                       <span
                         className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${
-                          done ? 'bg-gold text-black' : current ? 'border-2 border-gold text-gold' : 'border border-gold/35 text-white/35'
+                          done ? 'bg-gold text-black' : current ? 'border-2 border-gold text-gold' : 'border border-gold/35 text-white/50'
                         }`}
                       >
                         {done ? <Check size={12} /> : num}
                       </span>
-                      <span className={`text-xs font-semibold ${current ? 'text-white' : done ? 'text-gold' : 'text-white/35'}`}>{n}</span>
+                      <span className={`text-xs font-semibold ${current ? 'text-white' : done ? 'text-gold' : 'text-white/50'}`}>{n}</span>
                     </button>
                     {i < 2 && <span className={`mx-3 h-px flex-1 ${done ? 'bg-gold' : 'bg-gold/25'}`} />}
                   </div>
@@ -568,7 +568,7 @@ export function AdminInstantBookingModal({ isOpen, onClose }: AdminInstantBookin
                       { t: 'Servizi', v: chosenServices.map((x) => x.name).join(', ') || '—', sub: total ? euro(total) : '', to: 2 as const },
                     ].map((r) => (
                       <li key={r.t} className="flex items-start gap-3">
-                        <span className="w-20 shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">{r.t}</span>
+                        <span className="w-20 shrink-0 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">{r.t}</span>
                         <span className="flex-1">
                           <span className="block font-semibold text-white">{r.v}</span>
                           {r.sub && <span className="block text-xs text-white/55">{r.sub}</span>}

@@ -210,7 +210,7 @@ export function AdminCustomersList({ customers, activity = {}, presence: presenc
                     <td className="px-4 py-3 text-white/70 tabular-nums">{c.phone || '—'}</td>
                     <td className="px-4 py-3 text-white/70">
                       {fmtDate(a?.lastAppointmentAt)}
-                      {a?.lastServiceName && <span className="block text-[11px] text-white/40">{a.lastServiceName}</span>}
+                      {a?.lastServiceName && <span className="block text-xs text-white/60">{a.lastServiceName}</span>}
                     </td>
                     <td className="px-4 py-3">
                       {active ? (
@@ -218,7 +218,7 @@ export function AdminCustomersList({ customers, activity = {}, presence: presenc
                       ) : a ? (
                         <span className="text-[12px] text-white/45">Inattivo</span>
                       ) : (
-                        <span className="text-[12px] text-white/35">Mai prenotato</span>
+                        <span className="text-[12px] text-white/60">Mai prenotato</span>
                       )}
                     </td>
                     <td className="px-4 py-3">

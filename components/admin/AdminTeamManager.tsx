@@ -421,7 +421,7 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
 
         {inactiveBarbers.length > 0 && (
           <div className="mt-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/40">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/60">
               Barbieri disattivati
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 opacity-70">
@@ -805,8 +805,8 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
                   >
                     <Moon size={20} />
                     <span className="text-xs font-bold uppercase">Blocca Mattina</span>
-                    <span className="text-[10px] opacity-75 text-center">Aperto solo pomeriggio</span>
-                    <span className="text-[9px] opacity-50">blocca 08:30–13:00</span>
+                    <span className="text-xs opacity-90 text-center">Aperto solo pomeriggio</span>
+                    <span className="text-[11px] opacity-65">blocca 08:30–13:00</span>
                   </button>
 
                   <button
@@ -824,8 +824,8 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
                   >
                     <Sun size={20} />
                     <span className="text-xs font-bold uppercase">Blocca Pomeriggio</span>
-                    <span className="text-[10px] opacity-75 text-center">Aperto solo mattina</span>
-                    <span className="text-[9px] opacity-50">blocca 15:30–fine</span>
+                    <span className="text-xs opacity-90 text-center">Aperto solo mattina</span>
+                    <span className="text-[11px] opacity-65">blocca 15:30–fine</span>
                   </button>
                 </div>
 

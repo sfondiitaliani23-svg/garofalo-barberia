@@ -13,6 +13,7 @@ import {
   Euro,
   Eye,
   Home,
+  Lock,
   MessageSquare,
   Plus,
   Receipt,
@@ -220,7 +221,7 @@ export function AdminOverview({ data, visitsHistory, userName, userRole, childre
               aria-valuemax={today.total}
               aria-valuenow={Math.max(0, today.total - today.remaining)}
             >
-              <span className="ov-progress-fill" style={{ width: `${Math.round((Math.max(0, today.total - today.remaining) / today.total) * 100)}%` }} />
+              <span className="ov-progress-fill" style={{ transform: `scaleX(${Math.max(0, today.total - today.remaining) / today.total})` }} />
             </div>
             <p className="ov-progress-label">{Math.max(0, today.total - today.remaining)} su {today.total} fatte</p>
             {today.next && (
@@ -244,7 +245,7 @@ export function AdminOverview({ data, visitsHistory, userName, userRole, childre
       {/* ── Avviso Privacy & Link ad Analytics ── */}
       <div className="ov-card flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-gold/30 bg-[#14120e] p-4 text-xs rounded-xl shadow-lg">
         <div className="flex items-center gap-3 text-white/80">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold text-sm font-bold border border-gold/25">🔒</span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold border border-gold/25"><Lock size={15} aria-hidden="true" /></span>
           <div>
             <strong className="text-white text-sm block">Modalità Privacy attiva</strong>
             <span className="text-white/60">Dati di incasso, fatturato e scontrino medio sono riservati nel salone e spostati nell&apos;area Analytics.</span>
