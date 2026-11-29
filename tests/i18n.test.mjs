@@ -22,7 +22,7 @@ const listed = [...idx.slice(idx.indexOf('EN_STATIC_PATHS'), idx.indexOf('EN_DYN
 
 // Cartelle reali in app/en (ogni page.tsx), come indirizzo italiano.
 const enPages = walk(path.join(root, 'app/en'))
-  .filter((f) => f.endsWith('/page.tsx'))
+  .filter((f) => path.basename(f) === 'page.tsx')
   .map((f) => '/' + path.relative(path.join(root, 'app/en'), path.dirname(f)).replace(/\\/g, '/'))
   .map((p) => (p === '/.' ? '/' : p));
 
@@ -44,7 +44,7 @@ test('ogni pagina inglese ha la sua gemella italiana con lo stesso indirizzo', (
 
 test('le pagine inglesi dichiarano metadati inglesi con hreflang', () => {
   const bad = [];
-  for (const f of walk(path.join(root, 'app/en')).filter((f) => f.endsWith('/page.tsx'))) {
+  for (const f of walk(path.join(root, 'app/en')).filter((f) => path.basename(f) === 'page.tsx')) {
     const src = fs.readFileSync(f, 'utf8');
     const rel = path.relative(root, f);
     if (!/alternatesFor\(|localPageMetadata\(|articleMetadata\(|barberMetadata\(/.test(src)) bad.push(`${rel}: manca alternatesFor (hreflang)`);
