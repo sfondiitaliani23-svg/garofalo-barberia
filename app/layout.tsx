@@ -1,6 +1,6 @@
 import { AutoRefreshOnUpdate } from '@/components/layout/AutoRefreshOnUpdate';
 import type { Metadata } from 'next';
-import { Montserrat, Rye } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Toaster } from 'sonner';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -11,16 +11,19 @@ import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister
 import { PushSync } from '@/components/customer/PushSync';
 import { PresencePing } from '@/components/layout/PresencePing';
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Font salvati nel progetto (non scaricati da Google durante la build):
+// se Google Fonts risponde male, la pubblicazione non si rompe.
+// Montserrat è un file unico "variabile" che copre i pesi 400–700.
+const montserrat = localFont({
+  src: './fonts/Montserrat-latin-var.woff2',
+  weight: '400 700',
   variable: '--font-sans',
   display: 'swap',
 });
 
-const rye = Rye({
-  subsets: ['latin'],
-  weight: ['400'],
+const rye = localFont({
+  src: './fonts/Rye-latin-400.woff2',
+  weight: '400',
   variable: '--font-display',
   display: 'swap',
 });
