@@ -12,6 +12,7 @@ import { describeGreenApiError, normalizeItalianPhone } from '@/lib/utils/phone'
 import { Resend } from 'resend';
 import { renderCustomerReminderEmailHtml } from '@/lib/utils/email-templates';
 import { buildTransactionalEmail } from '@/lib/utils/email-delivery';
+import { claimReminder, releaseReminder, type ReminderDb } from '@/lib/utils/reminder-claim';
 
 export interface ReminderAppointment {
   id: string;
@@ -345,6 +346,7 @@ export async function sendImmediateWhatsAppReminderIfEligible(appointmentIds: st
   }
 
   const groups = groupAppointmentsForReminders(appointments as any);
+  const db = supabase as unknown as ReminderDb;
   for (const group of groups) {
     const payload = {
       customerName: group.primary.customer_name,
@@ -357,14 +359,16 @@ export async function sendImmediateWhatsAppReminderIfEligible(appointmentIds: st
     const primary = group.primary as ReminderAppointment;
     const nowIso = new Date().toISOString();
 
-    if (!primary.reminder_whatsapp_sent_at && primary.customer_phone?.trim()) {
+    // Prima si prenota l'invio, poi si manda: così nessuno riceve due promemoria.
+    if (!primary.reminder_whatsapp_sent_at && primary.customer_phone?.trim()
+      && await claimReminder(db, 'reminder_whatsapp_sent_at', group.ids, nowIso)) {
       const result = await sendCustomerWhatsAppReminder(primary.customer_phone, buildWhatsAppReminderMessage(payload));
-      if (result.ok) await supabase.from('appointments').update({ reminder_whatsapp_sent_at: nowIso }).in('id', group.ids);
+      if (!result.ok) await releaseReminder(db, 'reminder_whatsapp_sent_at', group.ids, nowIso);
     }
 
-    if (!primary.reminder_email_sent_at) {
+    if (!primary.reminder_email_sent_at && await claimReminder(db, 'reminder_email_sent_at', group.ids, nowIso)) {
       const mail = await sendCustomerReminderEmail(primary.customer_email, { ...payload, when: 'soon' });
-      if (mail.ok) await supabase.from('appointments').update({ reminder_email_sent_at: nowIso }).in('id', group.ids);
+      if (!mail.ok) await releaseReminder(db, 'reminder_email_sent_at', group.ids, nowIso);
     }
   }
 
@@ -420,6 +424,7 @@ export async function processAppointmentReminders() {
   }
 
   const groups = groupAppointmentsForReminders(appointments as any);
+  const db = supabase as unknown as ReminderDb;
   const processed = [];
   // Se la quota WhatsApp è esaurita, non sprechiamo altri tentativi stasera.
   let whatsappBlocked = false;
@@ -437,16 +442,21 @@ export async function processAppointmentReminders() {
 
     const nowIso = new Date().toISOString();
     let result: { ok: boolean; reason?: string } = { ok: false, reason: 'skipped' };
+    // Prima si prenota l'invio, poi si manda: se il giro parte due volte, solo uno invia.
     if (!primaryApt.reminder_whatsapp_sent_at && primaryApt.customer_phone?.trim() && !whatsappBlocked) {
-      result = await sendCustomerWhatsAppReminder(primaryApt.customer_phone, buildWhatsAppReminderMessage(payload));
-      if (result.ok) await supabase.from('appointments').update({ reminder_whatsapp_sent_at: nowIso }).in('id', group.ids);
-      if (result.reason === 'quota') whatsappBlocked = true;
+      if (await claimReminder(db, 'reminder_whatsapp_sent_at', group.ids, nowIso)) {
+        result = await sendCustomerWhatsAppReminder(primaryApt.customer_phone, buildWhatsAppReminderMessage(payload));
+        if (!result.ok) await releaseReminder(db, 'reminder_whatsapp_sent_at', group.ids, nowIso);
+        if (result.reason === 'quota') whatsappBlocked = true;
+      } else {
+        result = { ok: false, reason: 'already_sent' };
+      }
     }
 
     let email: { ok: boolean; reason?: string } = { ok: false, reason: 'already_sent' };
-    if (!primaryApt.reminder_email_sent_at) {
+    if (!primaryApt.reminder_email_sent_at && await claimReminder(db, 'reminder_email_sent_at', group.ids, nowIso)) {
       email = await sendCustomerReminderEmail(primaryApt.customer_email, { ...payload, when: 'tomorrow' });
-      if (email.ok) await supabase.from('appointments').update({ reminder_email_sent_at: nowIso }).in('id', group.ids);
+      if (!email.ok) await releaseReminder(db, 'reminder_email_sent_at', group.ids, nowIso);
     }
 
     let push = 0;
