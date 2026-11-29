@@ -13,7 +13,8 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           SITE_URL: ${{ vars.SITE_URL || 'https://garofalo-barberia.vercel.app' }}
+        # Il repository è pubblico: il registro mostra solo il codice di esito, mai la risposta.
         run: |
-          curl -fsS \
+          curl -fsS -o /dev/null -w "Esito HTTP %{http_code}\n" \
             -H "Authorization: Bearer ${CRON_SECRET}" \
             "${SITE_URL}/api/cron/appointment-reminders"

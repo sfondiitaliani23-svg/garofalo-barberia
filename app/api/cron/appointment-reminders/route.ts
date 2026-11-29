@@ -25,7 +25,20 @@ export async function GET(request: Request) {
   const reviews = await processReviewRequests().catch(() => ({ ok: false as const, error: 'errore' }));
   const status = result.ok ? 200 : 500;
 
-  return Response.json({ ...result, comeback, reviews }, { status });
+  // Solo numeri nella risposta: il repository è pubblico e la GitHub Action che chiama
+  // questa rotta finisce nei registri. Mai nomi, telefoni o email dei clienti.
+  const reminders = 'processed' in result && Array.isArray(result.processed)
+    ? {
+        ok: result.ok,
+        targetDate: result.targetDate,
+        count: result.count,
+        whatsappInviati: result.processed.filter((p) => p.whatsapp.ok).length,
+        emailInviate: result.processed.filter((p) => p.email.ok).length,
+        pushInviate: result.processed.reduce((n, p) => n + (p.push || 0), 0),
+      }
+    : result;
+
+  return Response.json({ ...reminders, comeback, reviews }, { status });
 }
 
 export async function POST(request: Request) {
