@@ -7,6 +7,7 @@ Repo: sfondiitaliani23-svg/garofalo-barberia. Amministratori: Luigi Garofalo (ti
 - Partita IVA della barberia: 04564070714 (Luigi, 13/11/2026), in `SITE_CONFIG.vatNumber`: piè di pagina, privacy, dati Google (`vatID`).
 - Risposte a Eliseo in italiano, frasi corte e semplici. Il suo nome è Eliseo.
 - Testi del sito sempre in italiano e inglese: `L(lang, it, en)` e `useLang`.
+- Ogni testo nuovo che leggono i clienti (pagine, email, avvisi, notifiche, messaggi WhatsApp) passa prima dalla skill `testo-umano`: niente frasi da IA. Non cambiare fatti, prezzi, orari o promesse.
 - Mai chiavi segrete in `NEXT_PUBLIC_*`. La chiave di servizio Supabase sta solo lato server.
 - Ogni azione admin passa da `requireAdmin` (`@/lib/auth`). Le rotte cron richiedono il codice segreto.
 - `createServiceClient()` non ha sessione (`auth.getUser()` dà null): il controllo admin è `requireAdmin()`.
