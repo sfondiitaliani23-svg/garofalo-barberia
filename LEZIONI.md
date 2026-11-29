@@ -24,8 +24,8 @@ Causa: `f.endsWith('/page.tsx')` su percorsi creati con `path.join`, che su Wind
 Regola: nei test, per il nome di un file usare `path.basename(f)`; per confrontare percorsi, prima `.replace(/\\/g, '/')`.
 Conferme: 1
 
-## 2026-11-29 — controllare i deploy senza esaurire GitHub
-Errore: dopo molti controlli l'API di GitHub non rispondeva più (0 richieste rimaste).
-Causa: senza accesso GitHub concede 60 richieste l'ora; i controlli ripetuti le hanno finite.
-Regola: usare `gh run list` (installato e collegato il 29/11/2026). Su Vercel la CLI vuole `--scope eliseeshop`.
+## 2026-11-29 — regola grafica applicata solo ai file elencati
+Errore: «testi minimo 10px» fatto in 9 file, ma nell'admin restavano scritte a 8,8–9,9px (intestazioni delle tabelle, «Area riservata», pallino notifiche).
+Causa: quelle misure arrivavano da fogli di stile comuni (`admin-insegna.css`, `globals.css`), non dai file modificati.
+Regola: dopo una regola grafica, misurare la pagina vera (stile calcolato nel browser, su tutte le pagine admin) e cercare anche nei CSS comuni, non solo nei file toccati.
 Conferme: 1
