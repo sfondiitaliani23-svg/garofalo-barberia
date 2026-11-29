@@ -25,7 +25,8 @@ Repo: sfondiitaliani23-svg/garofalo-barberia. Amministratori: Luigi Garofalo (ti
 - `npm test` (109 test, Node 22, alias `@/…` da `tests/register-alias.mjs`). I moduli in `lib/` usano solo TypeScript "cancellabile" (niente enum, niente parametri con modificatori).
 - `tests/booking-e2e.test.mjs`: prenotazione vera su Postgres in memoria (PGlite) con le migrazioni di `supabase/migrations`; finto Supabase in `tests/helpers/fake-supabase.mjs`, finti moduli in `tests/mocks/`. Una migrazione che tocca le prenotazioni va nella lista `MIGRATIONS` lì. Nei test serve `NEXT_PUBLIC_SUPABASE_URL`, altrimenti il sito usa gli orari di ripiego.
 - `tests/links.test.mjs` boccia `revalidatePath` e link verso pagine che non esistono.
-- `next build` non funziona nel sandbox (Google Fonts): il controllo vero è il deploy. Niente eslint.
+- `next build` funziona anche in locale (font nel progetto, vedi sotto); avvisi di Supabase irraggiungibile durante la build sono normali e non la fermano. Il controllo finale resta il deploy. Niente eslint.
+- Font locali (29/11/2026): Montserrat (file variabile, pesi 400–700) e Rye (400), solo caratteri latini, in `app/fonts/*.woff2`, caricati con `next/font/local` in `app/layout.tsx` (variabili `--font-sans` e `--font-display`). Non tornare a `next/font/google`: il 29/11/2026 Google Fonts ha risposto male durante la build su Vercel (`next/font` … `reading '1'`) e il deploy è fallito. Per un nuovo peso o carattere: scaricare il `.woff2` latino da Google Fonts in `app/fonts/` e aggiungerlo lì.
 - Commit in italiano, chiari, con le righe di attribuzione della sessione. Solo documenti: `[skip ci]`.
 
 ## Deploy
