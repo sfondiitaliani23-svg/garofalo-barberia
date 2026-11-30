@@ -7,6 +7,7 @@ import { applyUnlockedDays } from '@/lib/utils/unlocked-days';
 import { readUnlockedDays } from '@/lib/unlocked-days-server';
 import { SPECIAL_OPENINGS, specialClosureBlocks } from '@/lib/utils/special-openings';
 import { maskForTester } from '@/lib/utils/tester-mask';
+import { findCoveringTimeOff } from '@/lib/utils/time-off-overlap';
 import { createClient, createServiceClient } from '@/lib/supabase/server';
 import { notifyAdminNewBooking } from '@/lib/utils/notifications';
 import { notifyWaitlistForDate } from '@/lib/utils/waitlist-notify';
@@ -1092,6 +1093,12 @@ function buildRomeISO(dateStr: string, timeStr: string): string {
   return `${dateStr}T${timeStr}${offset}`;
 }
 
+/** "2026-12-24" → "24/12/2026" */
+function formatItalianDay(dateStr: string): string {
+  const [y, m, d] = dateStr.split('-');
+  return `${Number(d)}/${Number(m)}/${y}`;
+}
+
 export async function saveAdminTimeOff(input: AdminTimeOffInput) {
   await requireAdmin();
   const supabase = await createServiceClient();
@@ -1108,8 +1115,33 @@ export async function saveAdminTimeOff(input: AdminTimeOffInput) {
   const startsAt = new Date(buildRomeISO(input.startDate, startTimeStr.slice(0, 5)));
   const endsAt = new Date(buildRomeISO(input.endDate, endTimeStr.slice(0, 5)));
 
+  if (Number.isNaN(startsAt.getTime()) || Number.isNaN(endsAt.getTime())) {
+    return { ok: false, error: 'Date non valide: controlla «Dal» e «Al»' };
+  }
+
   if (endsAt < startsAt) {
-    return { ok: false, error: 'La data di fine deve essere dopo l\'inizio' };
+    return { ok: false, error: 'La data «Al» deve essere uguale o successiva a «Dal»' };
+  }
+
+  // 30/11/2026: se il periodo è già tutto dentro un blocco salvato, lo diciamo chiaro invece di salvarlo doppio.
+  const { data: overlapping } = await supabase
+    .from('barber_time_off')
+    .select('id, barber_id, start_at, end_at')
+    .lte('start_at', startsAt.toISOString())
+    .gte('end_at', endsAt.toISOString());
+  const covering = findCoveringTimeOff(overlapping ?? [], {
+    barberId: input.barberId || null,
+    startAt: startsAt,
+    endAt: endsAt,
+  });
+  if (covering) {
+    const dal = formatItalianDay(getShopDateString(new Date(covering.start_at)));
+    const al = formatItalianDay(getShopDateString(new Date(covering.end_at)));
+    const chi = covering.barber_id === null ? 'per tutto il salone' : 'per questo barbiere';
+    return {
+      ok: false,
+      error: `Questi giorni sono già bloccati ${chi} (dal ${dal} al ${al}). Se vuoi cambiare il periodo, elimina quel blocco qui sotto e creane uno nuovo.`,
+    };
   }
 
   const { error } = await supabase.from('barber_time_off').insert({
@@ -1119,17 +1151,22 @@ export async function saveAdminTimeOff(input: AdminTimeOffInput) {
     reason: input.reason?.trim() || null,
   });
 
-  if (error) return { ok: false, error: 'Errore durante il salvataggio ferie' };
+  if (error) return { ok: false, error: 'Non sono riuscito a salvare le ferie. Riprova tra poco.' };
 
   let emailsSent = 0;
   if (!input.barberId) {
-    const notifyResult = await notifyCustomersSalonClosure(
-      supabase,
-      input.startDate,
-      input.endDate,
-      input.reason
-    );
-    emailsSent = notifyResult.sent;
+    // Il blocco è già salvato: un problema con gli avvisi non deve far sembrare fallita la conferma.
+    try {
+      const notifyResult = await notifyCustomersSalonClosure(
+        supabase,
+        input.startDate,
+        input.endDate,
+        input.reason
+      );
+      emailsSent = notifyResult.sent;
+    } catch {
+      emailsSent = 0;
+    }
   }
 
   revalidateTeamPaths();

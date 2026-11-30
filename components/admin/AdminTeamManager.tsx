@@ -250,29 +250,37 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
 
   const handleAddTimeOff = useCallback(() => {
     if (!timeOffStart || !timeOffEnd) {
-      toast.error('Inserisci data inizio e fine');
+      toast.error('Scegli sia «Dal» sia «Al»');
+      return;
+    }
+    if (timeOffEnd < timeOffStart) {
+      toast.error('La data «Al» deve essere uguale o successiva a «Dal»');
       return;
     }
 
     startTransition(async () => {
-      const result = await saveAdminTimeOff({
-        barberId: timeOffBarberId === 'all' ? null : timeOffBarberId,
-        startDate: timeOffStart,
-        endDate: timeOffEnd,
-        reason: timeOffReason,
-      });
+      let result: Awaited<ReturnType<typeof saveAdminTimeOff>>;
+      try {
+        result = await saveAdminTimeOff({
+          barberId: timeOffBarberId === 'all' ? null : timeOffBarberId,
+          startDate: timeOffStart,
+          endDate: timeOffEnd,
+          reason: timeOffReason,
+        });
+      } catch {
+        toast.error('Connessione assente o sessione scaduta. Ricarica la pagina e riprova.');
+        return;
+      }
 
       if (!result.ok) {
-        toast.error(result.error);
+        toast.error(result.error, { duration: 10000 });
         return;
       }
 
       if (result.emailsSent && result.emailsSent > 0) {
         toast.success(`Ferie registrate — ${result.emailsSent} clienti avvisati via email`);
-      } else if (timeOffBarberId === 'all') {
-        toast.success('Ferie registrate (email non inviate: Resend non configurato)');
       } else {
-        toast.success('Ferie / assenza registrata');
+        toast.success('Periodo bloccato');
       }
       setTimeOffStart('');
       setTimeOffEnd('');
@@ -342,9 +350,9 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
       handleSaveBarber();
       return;
     }
+    // 30/11/2026: prima, con orari modificati, il «Salva» salvava solo quelli e le ferie restavano ferme.
     if (scheduleDirty) {
       handleSaveSchedule();
-      return;
     }
     if (timeOffDirty) {
       handleAddTimeOff();
@@ -599,6 +607,20 @@ export function AdminTeamManager({ barbers, availability, timeOff }: AdminTeamMa
               placeholder="Es. Ferie, malattia..."
               className="mt-1"
             />
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-3 sm:col-span-2 lg:col-span-4">
+            <p className="mr-auto text-xs text-white/50">
+              I giorni scelti sono compresi: dal primo all&apos;ultimo, tutto il giorno.
+            </p>
+            <button
+              type="button"
+              onClick={handleAddTimeOff}
+              disabled={pending || !timeOffStart || !timeOffEnd}
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <CalendarOff size={14} />
+              {pending ? 'Salvataggio...' : 'Blocca periodo'}
+            </button>
           </div>
         </div>
 
