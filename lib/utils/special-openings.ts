@@ -60,6 +60,15 @@ export const SPECIAL_OPENINGS: SpecialOpening[] = [
     closingTime: '20:30',
     bookableFrom: '2026-12-01',
   },
+  // 01/12/2026, richiesta di Luigi: mercoledì 30 senza pausa pranzo, stessi orari del mercoledì
+  // (08:30-13:00 e 15:30-20:30) uniti. Solo quel giorno: gli altri mercoledì restano come sono.
+  {
+    date: '2026-12-30',
+    label: 'Orario continuato (Mercoledì 30 Dicembre)',
+    periods: [{ startTime: '08:30', endTime: '20:30' }],
+    closingTime: '20:30',
+    bookableFrom: '2026-12-01',
+  },
   {
     date: '2026-12-31',
     label: 'Orario di San Silvestro (Giovedì 31 Dicembre)',

@@ -56,8 +56,12 @@ test('orari natalizi della locandina', () => {
   assert.equal(h('2026-12-22'), '08:30-20:30');
   assert.equal(h('2026-12-23'), '08:30-20:30');
   assert.equal(h('2026-12-28'), '08:30-13:00 / 15:30-20:30');
+  assert.equal(h('2026-12-30'), '08:30-20:30');
   assert.equal(h('2026-12-31'), '09:00-14:30');
-  assert.equal(SPECIAL_OPENINGS.length, 6);
+  // Solo il 30: gli altri mercoledì tengono la pausa pranzo.
+  assert.equal(h('2026-12-16'), '08:30-13:00 / 15:30-20:30');
+  assert.equal(h('2027-01-13'), '08:30-13:00 / 15:30-20:30');
+  assert.equal(SPECIAL_OPENINGS.length, 7);
 });
 
 test('chiusure delle feste: 24-27 dicembre e 1-6 gennaio bloccati anche se sbloccati', () => {
